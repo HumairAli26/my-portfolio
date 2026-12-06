@@ -1,8 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProjectCards from "@/components/ProjectCards";
-import SkillsGrid from "@/components/SkillsGrid";
-import TerminalContact from "@/components/TerminalContact";
+import SkillsNucleus from "@/components/SkillsNucleus";
+import InfoPanel from "@/components/InfoPanel";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -11,8 +11,8 @@ export default function Home() {
       <Navbar />
       <Hero />
       <ProjectCards />
-      <SkillsGrid />
-      <TerminalContact />
+      <SkillsNucleus />
+      <InfoPanel />
       <Footer />
     </div>
   );
