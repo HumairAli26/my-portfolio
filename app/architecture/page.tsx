@@ -1,4 +1,4 @@
-import SkillsGrid from "@/components/SkillsGrid";
+import SkillsNucleus from "@/components/SkillsNucleus";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -7,7 +7,7 @@ export default function ArchitecturePage() {
     <div className="pf-container">
       <Navbar />
       <div style={{ paddingTop: "40px" }}>
-        <SkillsGrid />
+        <SkillsNucleus />
       </div>
       <Footer />
     </div>

@@ -21,14 +21,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Humair Ali — Software Engineer & Systems Architect",
+  title: "Humair Ali — Software Engineer & Security Tooling Developer",
   description:
-    "Portfolio of Humair Ali — architecting resilient microservices, high-performance distributed systems, and cross-platform applications with precision engineering.",
+    "Portfolio of Humair Ali — CS student building production-ready developer and security tools, from cross-platform business apps to network security platforms.",
   keywords: [
     "software engineer",
-    "systems architect",
+    "security tools",
     "full-stack developer",
-    "React",
+    "React Native",
     "Next.js",
     "TypeScript",
     "portfolio",
@@ -36,13 +36,30 @@ export const metadata: Metadata = {
   authors: [{ name: "Humair Ali" }],
 };
 
+// Runs before paint to avoid a light/dark flash on load.
+const themeInitScript = `
+  (function () {
+    try {
+      var stored = window.localStorage.getItem('pf-theme');
+      var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${inter.variable}`}
+      suppressHydrationWarning
     >
-      <body className="pf-root">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="pf-root" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }
